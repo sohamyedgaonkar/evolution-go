@@ -8,7 +8,6 @@ fi
 if [ -n "$POSTGRES_USERS_DB" ] && [ -n "$GLOBAL_API_KEY" ]; then
   exec /app/server
 fi
-mkdir -p /tmp/setup && cat > /tmp/setup/index.html <<'HTML'
-<!doctype html><html><body><h2>Evolution Go setup</h2><p>Set GLOBAL_API_KEY and Postgres env vars in deployinn, then redeploy.</p></body></html>
-HTML
-exec busybox httpd -f -p "$SERVER_PORT" -h /tmp/setup
+while true; do
+  printf 'HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: 39\r\nConnection: close\r\n\r\nEvolution Go waiting for env vars.\n' | nc -l -p "$SERVER_PORT" >/dev/null 2>&1 || true
+done
